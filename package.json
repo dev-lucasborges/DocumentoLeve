@@ -1,0 +1,25 @@
+{
+  "name": "documentoleve",
+  "version": "1.0.0",
+  "description": "ferramenta para reduzir o tamanho de PDF's",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dev-lucasborges/DocumentoLeve.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/dev-lucasborges/DocumentoLeve/issues"
+  },
+  "homepage": "https://github.com/dev-lucasborges/DocumentoLeve#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "multer": "^2.0.2"
+  }
+}

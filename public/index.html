@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documento Leve - Compressão de PDF PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header>
+            <h1 class="gradient-text">Documento Leve</h1>
+            <p>Reduza drasticamente o tamanho dos seus PDFs mantendo a melhor qualidade.</p>
+        </header>
+
+        <div class="card">
+            <div id="drop-area" class="drop-area">
+                <div class="drop-content">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" class="icon">
+                        <path d="M14 2H6A2 2 0 0 0 4 4V20A2 2 0 0 0 6 22H18A2 2 0 0 0 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 18V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 15L12 12L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p>Arraste e solte o PDF aqui ou <strong>clique para escolher</strong></p>
+                    <input type="file" id="fileElem" accept="application/pdf" style="display:none">
+                </div>
+            </div>
+
+            <div id="file-info" class="file-info hidden">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="file-icon">
+                    <path d="M14 2H6A2 2 0 0 0 4 4V20A2 2 0 0 0 6 22H18A2 2 0 0 0 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="file-details">
+                    <span id="file-name">documento.pdf</span>
+                    <span id="file-size" class="text-muted">4MB</span>
+                </div>
+                <button id="remove-file" class="btn-icon">×</button>
+            </div>
+
+            <div class="compression-levels">
+                <h3>Nível de Compressão</h3>
+                <div class="level-options">
+                    <label class="level-card">
+                        <input type="radio" name="level" value="lowest" checked>
+                        <div class="card-content">
+                            <h4>Extrema</h4>
+                            <p>Menor tamanho / Qualidade Tela</p>
+                        </div>
+                    </label>
+                    <label class="level-card">
+                        <input type="radio" name="level" value="low">
+                        <div class="card-content">
+                            <h4>Recomendada</h4>
+                            <p>Tamanho de E-mail / Boa Leitura</p>
+                        </div>
+                    </label>
+                    <label class="level-card">
+                        <input type="radio" name="level" value="medium">
+                        <div class="card-content">
+                            <h4>Impressão</h4>
+                            <p>Alta Resolução / Compressão Moderada</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <button id="btn-compress" class="btn-primary" disabled>
+                Comprimir PDF
+            </button>
+        </div>
+        
+        <div id="loading" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <h3>Comprimindo o seu PDF...</h3>
+            <p>Usando Ghostscript para otimização severa.</p>
+        </div>
+        
+        <div id="result" class="result hidden">
+            <h3 class="success-text">Compressão Conluída!</h3>
+            <p id="result-text">O seu download começará automaticamente.</p>
+            <button id="btn-reset" class="btn-secondary">Comprimir outro arquivo</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
